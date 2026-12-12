@@ -1,0 +1,11 @@
+{
+  "name": "RT Soluciones de Ingeniería",
+  "short_name": "RT",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#c1201f",
+  "background_color": "#ffffff",
+  "display": "browser"
+}
