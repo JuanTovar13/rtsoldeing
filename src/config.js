@@ -21,17 +21,17 @@ export const SEDES = {
  */
 const c = (nombre, archivo, extra = {}) => ({ nombre, logo: `/img/clientes/${archivo}`, ...extra });
 export const CLIENTES = [
+  c('Dihego Ltda', 'diheo.webp'),
+  c('Hervela', 'hervela.webp'),
+  c('H&R Combustibles', 'hyr.webp'),
+  c('Taurus Energy Corp. S.A.S', 'taurus.png'),
+  c('Integra Soluciones Tecnológicas', 'integra.jpeg'),
   c('Gerdau Diaco', 'gerdau-diaco.jpg'),
   c('Teatro Mayor Julio Mario Santo Domingo', 'teatro-mayor.png'),
   c('Salitre Mágico', 'salitre-magico.jpg'),
   c('Laboratorios Coaspharma', 'coaspharma.png'),
-  c('Taurus Energy Corp. S.A.S', 'taurus.png'),
-  c('H&R Combustibles', 'hyr.webp'),
   c('CIE de Colombia S.A.S', 'cie.jpeg'),
   c('Ferricentro', 'ferricentro.png'),
   c('Pelex', 'pelex.png'),
-  c('Integra Soluciones Tecnológicas', 'integra.jpeg'),
   c('Asocoldro', 'asocoldro.png'),
-  c('Hervela', 'hervela.webp'),
-  c('Dihego Ltda', 'diheo.webp'),
 ];

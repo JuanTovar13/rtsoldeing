@@ -18,8 +18,22 @@ $$('[data-wa]').forEach((a) => {
   a.rel = 'noopener';
 });
 
+// Correo con asunto general y una guía corta para que digan qué necesitan y cómo contactarlos
+const mailAsunto = 'Mensaje desde la página web';
+const mailCuerpo = [
+  'Hola, RT Soluciones de Ingeniería:',
+  '',
+  'Les escribo por: (cotización, proyecto, servicio técnico, proveedor, hoja de vida u otro)',
+  '',
+  '',
+  '',
+  'Nombre:',
+  'Empresa:',
+  'Teléfono:',
+  'Ciudad:',
+].join('\r\n');
 $$('[data-mail]').forEach((a) => {
-  a.href = `mailto:${CORREO}?subject=${encodeURIComponent('Solicitud de cotización')}`;
+  a.href = `mailto:${CORREO}?subject=${encodeURIComponent(mailAsunto)}&body=${encodeURIComponent(mailCuerpo)}`;
 });
 
 // Años de experiencia calculados desde el inicio
