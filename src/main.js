@@ -1,4 +1,4 @@
-import { RTLINK_SOLICITUD, ANIO_INICIO, CORREO, SEDES, CLIENTES } from './config.js';
+import { RTLINK_SOLICITUD, ANIO_INICIO, CORREO, SEDES, CLIENTES, PROYECTOS, TIPOS_PROYECTO } from './config.js';
 
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -41,6 +41,111 @@ const anios = new Date().getFullYear() - ANIO_INICIO;
 $$('[data-anios]').forEach((el) => (el.textContent = `${anios}+`));
 $$('[data-anios-num]').forEach((el) => (el.textContent = String(anios)));
 $$('[data-anio]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+
+// Proyectos con filtro por tipo
+{
+  const lista = document.querySelector('#proyectos .proyectos');
+  const filtros = document.querySelector('#proyectos .filtros');
+  for (const pr of PROYECTOS) {
+    const li = document.createElement('li');
+    li.className = 'proyecto';
+    li.dataset.tipo = pr.tipo;
+    li.innerHTML = '<figure><img loading="lazy" decoding="async"><figcaption><span class="proyecto__tipo"></span><strong></strong><span class="proyecto__lugar"></span></figcaption></figure>';
+    const img = li.querySelector('img');
+    img.src = pr.foto;
+    img.alt = pr.alt;
+    li.querySelector('.proyecto__tipo').textContent = TIPOS_PROYECTO[pr.tipo];
+    li.querySelector('strong').textContent = pr.titulo;
+    li.querySelector('.proyecto__lugar').textContent = pr.lugar;
+    lista.append(li);
+  }
+  const usados = Object.keys(TIPOS_PROYECTO).filter((t) => PROYECTOS.some((pr) => pr.tipo === t));
+  const botones = [['todos', 'Todos'], ...usados.map((t) => [t, TIPOS_PROYECTO[t]])].map(([tipo, texto]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.tipo = tipo;
+    // En el celular se muestra solo la primera palabra ("Seguridad", "Montajes") para que quepan sin cortarse
+    const corto = texto.split(' ')[0];
+    if (corto !== texto) {
+      b.innerHTML = '<span class="f-corto"></span><span class="f-largo"></span>';
+      b.firstChild.textContent = corto;
+      b.lastChild.textContent = texto;
+      b.setAttribute('aria-label', texto);
+    } else {
+      b.textContent = texto;
+    }
+    b.setAttribute('aria-pressed', String(tipo === 'todos'));
+    filtros.append(b);
+    return b;
+  });
+  filtros.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    lista.querySelectorAll('.proyecto').forEach((li) => {
+      li.hidden = b.dataset.tipo !== 'todos' && li.dataset.tipo !== b.dataset.tipo;
+    });
+    ajustarFilas();
+    lista.scrollTo({ left: 0, behavior: 'instant' });
+    actualizarFlechas();
+  });
+
+  // Con pocos proyectos visibles basta una fila
+  const columnasVisibles = () => (matchMedia('(max-width: 640px)').matches ? 2 : matchMedia('(max-width: 960px)').matches ? 2 : 4);
+  const ajustarFilas = () => {
+    const visibles = lista.querySelectorAll('.proyecto:not([hidden])').length;
+    lista.classList.toggle('una-fila', visibles <= columnasVisibles());
+  };
+
+  // Flechas: avanzan una pantalla y se desactivan en los extremos
+  const flechas = document.querySelectorAll('#proyectos .flecha');
+  const actualizarFlechas = () => {
+    const max = lista.scrollWidth - lista.clientWidth - 8;
+    flechas[0].disabled = lista.scrollLeft <= 8;
+    flechas[1].disabled = lista.scrollLeft >= max;
+  };
+  flechas.forEach((f) => f.addEventListener('click', () => lista.scrollBy({ left: Number(f.dataset.dir) * lista.clientWidth * 0.9 })));
+  lista.addEventListener('scroll', actualizarFlechas, { passive: true });
+
+  // Arrastrar la lista con el mouse (en pantallas táctiles ya se desliza con el dedo)
+  let arrastre = null;
+  lista.querySelectorAll('img').forEach((img) => (img.draggable = false));
+  lista.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    arrastre = { x: e.clientX, left: lista.scrollLeft, movido: false, ultimoX: e.clientX, ultimoT: performance.now(), vel: 0 };
+  });
+  lista.addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    const dx = e.clientX - arrastre.x;
+    if (!arrastre.movido && Math.abs(dx) < 5) return;
+    if (!arrastre.movido) {
+      arrastre.movido = true;
+      lista.setPointerCapture(e.pointerId);
+      lista.classList.add('arrastrando');
+    }
+    const t = performance.now();
+    arrastre.vel = (e.clientX - arrastre.ultimoX) / Math.max(t - arrastre.ultimoT, 1);
+    arrastre.ultimoX = e.clientX;
+    arrastre.ultimoT = t;
+    lista.scrollLeft = arrastre.left - dx;
+  });
+  const soltar = () => {
+    if (!arrastre) return;
+    const { movido, vel } = arrastre;
+    arrastre = null;
+    if (!movido) return;
+    lista.classList.remove('arrastrando');
+    // Un pequeño impulso según la velocidad del gesto; luego el carrusel se acomoda en una tarjeta
+    lista.scrollBy({ left: -vel * 250 });
+    // Evita que el clic final del arrastre abra o active algo dentro de la tarjeta
+    lista.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+  };
+  lista.addEventListener('pointerup', soltar);
+  lista.addEventListener('pointercancel', soltar);
+  window.addEventListener('resize', () => { ajustarFilas(); actualizarFlechas(); });
+  ajustarFilas();
+  actualizarFlechas();
+}
 
 // Clientes
 if (CLIENTES.length) {

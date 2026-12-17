@@ -78,6 +78,7 @@
       </button>
       <nav id="menu" class="menu" aria-label="Principal">
         <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#garantia">Garantía</a>
         <a href="#sst">SST</a>
@@ -148,6 +149,25 @@
             <p>Acompañamos sus instalaciones para cumplir el Reglamento Técnico de Instalaciones Eléctricas.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS (se llenan desde src/config.js) -->
+    <section class="section section--gray" id="proyectos">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Nuestros proyectos</p>
+          <h2>Obras que hablan por nosotros</h2>
+          <p>Algunos de los proyectos que hemos ejecutado para la industria, el comercio y entidades públicas en todo el país.</p>
+        </header>
+        <div class="proy-bar">
+          <div class="filtros" role="group" aria-label="Filtrar proyectos por tipo"></div>
+          <div class="flechas">
+            <button type="button" class="flecha" data-dir="-1" aria-label="Proyectos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="flecha" data-dir="1" aria-label="Más proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <ul class="proyectos" tabindex="0" aria-label="Proyectos (desliza para ver más)"></ul>
       </div>
     </section>
 
@@ -321,6 +341,7 @@
       </div>
       <nav aria-label="Pie de página">
         <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
         <a data-rtlink href="#">Solicitar servicio</a>
