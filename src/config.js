@@ -16,24 +16,57 @@ export const SEDES = {
 };
 
 /**
- * Logos de clientes (archivos en public/img/clientes/). Si la lista está vacía, la sección no se muestra.
- * `invertir: true` para logos blancos sobre fondo transparente, que no se verían sobre blanco.
+ * Clientes por sector (logos en public/img/clientes/, en WebP). Si no hay clientes, la sección no se muestra.
+ * Para agregar uno: sube el logo y añade una línea en su sector. Un sector nuevo es un bloque más.
  */
-const c = (nombre, archivo, extra = {}) => ({ nombre, logo: `/img/clientes/${archivo}`, ...extra });
-export const CLIENTES = [
-  c('Dihego Ltda', 'diheo.webp'),
-  c('Hervela', 'hervela.webp'),
-  c('H&R Combustibles', 'hyr.webp'),
-  c('Taurus Energy Corp. S.A.S', 'taurus.png'),
-  c('Integra Soluciones Tecnológicas', 'integra.jpeg'),
-  c('Gerdau Diaco', 'gerdau-diaco.jpg'),
-  c('Teatro Mayor Julio Mario Santo Domingo', 'teatro-mayor.png'),
-  c('Salitre Mágico', 'salitre-magico.jpg'),
-  c('Laboratorios Coaspharma', 'coaspharma.png'),
-  c('CIE de Colombia S.A.S', 'cie.jpeg'),
-  c('Ferricentro', 'ferricentro.png'),
-  c('Pelex', 'pelex.png'),
-  c('Asocoldro', 'asocoldro.png'),
+const c = (nombre, archivo) => ({ nombre, logo: `/img/clientes/${archivo}` });
+export const SECTORES_CLIENTES = [
+  {
+    sector: 'Oil & Gas',
+    clientes: [
+      c('Dihego Ltda', 'dihego.webp'),
+      c('Hervela', 'hervela.webp'),
+      c('H&R Combustibles', 'hyr.webp'),
+      c('Taurus Energy Corp. S.A.S', 'taurus.webp'),
+    ],
+  },
+  {
+    sector: 'Construcción',
+    clientes: [
+      c('Demostramos Consultores S.A.S', 'demostramos.webp'),
+      c('Tecasind, tecnologías y sistemas en seguridad industrial', 'tecasind.webp'),
+    ],
+  },
+  {
+    sector: 'Comercial',
+    clientes: [
+      c('Teatro Mayor Julio Mario Santo Domingo', 'teatro-mayor.webp'),
+      c('Accuro', 'accuro.webp'),
+      c('Tiendas D1', 'd1.webp'),
+      c('Integra Soluciones Tecnológicas', 'integra.webp'),
+      c('F&C Consultores', 'fyc-consultores.webp'),
+    ],
+  },
+  {
+    sector: 'Industrial',
+    clientes: [
+      c('Rielco Water Filtering Systems', 'rielco.webp'),
+      c('Pelex', 'pelex.webp'),
+      c('Coinsi', 'coinsi.webp'),
+      c('ACAP Agro Construcciones Avícolas y Porcícolas de Colombia', 'acap.webp'),
+    ],
+  },
+  {
+    sector: 'Propiedad horizontal',
+    clientes: [
+      c('María del Socorro Bonilla, administradora PH', 'maria-socorro-bonilla.webp'),
+      c('Seguridad Privada Toronto', 'toronto-seguridad.webp'),
+      c('4Home Administración PH', '4home.webp'),
+      c('Atlanta Seguridad Privada', 'atlanta-seguridad.webp'),
+      c('Convivamos Administradora de Conjuntos', 'convivamos.webp'),
+      c('ARGI Administración de Propiedad Horizontal', 'argi.webp'),
+    ],
+  },
 ];
 
 /**

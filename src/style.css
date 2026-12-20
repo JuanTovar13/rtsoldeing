@@ -127,11 +127,14 @@ p { margin: 0 0 1em; }
 .checks li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 20px; height: 20px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat; }
 
 /* Clientes */
-.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-.logos li { background: #fff; border-radius: 10px; padding: 1rem; display: grid; place-items: center; height: 96px; }
-.logos img { max-height: 64px; width: auto; object-fit: contain; filter: grayscale(.6); opacity: .85; transition: filter .2s, opacity .2s; }
-.logos li:hover img { filter: none; opacity: 1; }
-.logos img.invertir, .logos li:hover img.invertir { filter: invert(1); }
+/* Clientes por sector: el nombre del sector a la izquierda y sus logos a la derecha */
+.sectores { display: grid; gap: 1rem; }
+.sector { display: grid; grid-template-columns: 210px 1fr; gap: 1.25rem; align-items: center; background: #fff; border-radius: var(--radius); padding: 1.1rem 1.4rem; }
+.sector h3 { margin: 0; font-size: 1.05rem; color: var(--red); text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; }
+.logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
+.logos li { width: 132px; height: 80px; display: flex; align-items: center; justify-content: center; }
+.logos img { display: block; max-width: 124px; max-height: 68px; width: auto; height: auto; object-fit: contain; transition: transform .2s; }
+.logos li:hover img { transform: scale(1.06); }
 
 /* En obra */
 .section--dark { background: var(--ink); color: #fff; }
@@ -227,6 +230,14 @@ p { margin: 0 0 1em; }
 .proyecto__lugar::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--gray); vertical-align: .05em; }
 @media (max-width: 1080px) and (min-width: 821px) { .menu { gap: 1.1rem; } }
 @media (max-width: 960px) and (min-width: 641px) { .proyectos { grid-auto-columns: calc((100% - 1.25rem) / 2.3); } }
+@media (max-width: 760px) {
+  .sector { grid-template-columns: 1fr; gap: .8rem; padding: 1rem 1.1rem; }
+}
+@media (max-width: 640px) {
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .logos li { width: auto; height: 60px; }
+  .logos img { max-width: 100%; max-height: 52px; }
+}
 @media (max-width: 640px) {
   .proyectos { grid-auto-columns: 46%; gap: .75rem; }
   .flechas { display: none; }

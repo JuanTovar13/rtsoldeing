@@ -1,4 +1,4 @@
-import { RTLINK_SOLICITUD, ANIO_INICIO, CORREO, SEDES, CLIENTES, PROYECTOS, TIPOS_PROYECTO } from './config.js';
+import { RTLINK_SOLICITUD, ANIO_INICIO, CORREO, SEDES, SECTORES_CLIENTES, PROYECTOS, TIPOS_PROYECTO } from './config.js';
 
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -148,18 +148,31 @@ $$('[data-anio]').forEach((el) => (el.textContent = String(new Date().getFullYea
 }
 
 // Clientes
-if (CLIENTES.length) {
-  const ul = document.querySelector('#clientes .logos');
-  for (const c of CLIENTES) {
-    const li = document.createElement('li');
-    const img = document.createElement('img');
-    img.src = c.logo;
-    img.alt = c.nombre;
-    img.title = c.nombre;
-    img.loading = 'lazy';
-    if (c.invertir) img.classList.add('invertir');
-    li.append(img);
-    ul.append(li);
+// Clientes agrupados por sector
+if (SECTORES_CLIENTES.some((s) => s.clientes.length)) {
+  const cont = document.querySelector('#clientes .sectores');
+  for (const s of SECTORES_CLIENTES) {
+    if (!s.clientes.length) continue;
+    const bloque = document.createElement('div');
+    bloque.className = 'sector';
+    const h3 = document.createElement('h3');
+    h3.textContent = s.sector;
+    const ul = document.createElement('ul');
+    ul.className = 'logos';
+    ul.setAttribute('aria-label', `Clientes del sector ${s.sector}`);
+    for (const cl of s.clientes) {
+      const li = document.createElement('li');
+      const img = document.createElement('img');
+      img.src = cl.logo;
+      img.alt = cl.nombre;
+      img.title = cl.nombre;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      li.append(img);
+      ul.append(li);
+    }
+    bloque.append(h3, ul);
+    cont.append(bloque);
   }
   document.getElementById('clientes').hidden = false;
 }
